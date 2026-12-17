@@ -73,6 +73,7 @@ class VasdkAdaptiveOptimizationEngine(
   }
 
   @Deprecated("Deprecated in Java")
+  @Suppress("DEPRECATION")
   override fun onLowMemory() {
     onTrimMemory(ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL)
   }
