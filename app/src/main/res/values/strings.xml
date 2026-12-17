@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Valdevra Android Studio SDK</string>
+    <string name="app_short_name">VAS</string>
+    <string name="tab_runtime">Runtime</string>
+    <string name="tab_native_ui">Native UI</string>
+    <string name="tab_data_crypto">Data &amp; Sec</string>
+    <string name="tab_arch_net">Arch &amp; Net</string>
+    <string name="studio_subtitle">VAS — Build Native. Build Independently. Build with Valdevra.</string>
+    <string name="cd_toggle_theme">Toggle color theme</string>
+    <string name="cd_refresh_diagnostics">Refresh runtime diagnostics</string>
+</resources>

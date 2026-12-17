@@ -1,0 +1,2527 @@
+VAF — VALDEVRA ANDROID NATIVE COMPLETE FRAMEWORK
+Master Architecture, Design, Development, Implementation, Optimization and Production Specification
+
+1. PROJECT MISSION
+Build VAF (Valdevra Android Native Complete Framework), a complete, independent, lightweight, high-performance native Android framework and SDK from the ground up.
+VAF must provide a complete development ecosystem for building modern Android applications of any size or complexity.
+It must own its foundational technologies, public APIs, runtime, UI system, component library, rendering engine, layout engine, state engine, navigation system, animation engine, interaction model, application architecture, platform abstractions, development tools and modular distribution infrastructure.
+The objective is to create a professional framework that can independently provide the essential functionality required to develop Android applications without depending on another application framework as its foundation.
+VAF must be:
+LIGHTWEIGHT — Include and execute only functionality that applications actually require.
+INDEPENDENT — Own its fundamental architecture, APIs, runtime and functionality.
+COMPATIBLE — Interoperate with Android technologies, JVM libraries, JavaScript, TypeScript, npm packages and third-party ecosystems wherever technically possible.
+PROFESSIONAL — Follow rigorous engineering standards, comprehensive testing, consistent APIs and production-quality implementation.
+FAST — Minimize application size, memory consumption, startup time, rendering overhead, CPU usage and unnecessary execution.
+These five values are permanent architectural requirements. Every implementation decision must respect them.
+2. PROJECT IDENTITY AND SCOPE
+2.1 Framework identity
+Official name: Valdevra Android Native Complete Framework.
+Short name: VAF.
+Product type: Native Android development framework and SDK.
+Language strategy: Kotlin-first, with comprehensive Java interoperability.
+Platform: Android.
+Distribution: Independently consumable SDK modules.
+Architecture: Modular, layered, capability-driven and extensible.
+UI strategy: Independently owned native UI framework.
+Runtime strategy: Adaptive, resource-efficient and demand-driven.
+2.2 Development objectives
+Develop from a clean architectural foundation.
+Implement complete foundational systems.
+Provide a complete native UI development experience.
+Provide application-development infrastructure.
+Integrate Android operating-system capabilities.
+Provide optional advanced functionality.
+Support independent module consumption.
+Provide comprehensive testing and debugging.
+Support professional production applications.
+Provide a stable public SDK.
+Maintain long-term compatibility and extensibility.
+2.3 Scope boundaries
+VAF is a framework and SDK, not an individual application.
+Do not turn the project into a sample application, application template or collection of unrelated utilities.
+Sample applications, demonstrations, benchmarks and development tools may be provided as separate project modules.
+The framework must provide reusable capabilities that application developers can consume independently.
+3. FIVE FUNDAMENTAL ENGINEERING VALUES
+3.1 BIG CATEGORY: LIGHTWEIGHT ARCHITECTURE
+3.1.1 Modular architecture
+Independent modules.
+Feature-level modularization.
+Capability-based modules.
+Core isolation.
+Optional integrations.
+Independently distributable packages.
+Explicit dependency boundaries.
+No unnecessary module coupling.
+3.1.2 On-demand functionality
+Lazy initialization.
+Lazy resource loading.
+Conditional feature activation.
+Demand-based execution.
+On-demand component creation.
+Selective service initialization.
+Runtime capability registration.
+Automatic unused-resource cleanup.
+3.1.3 Application-size optimization
+Dead-code elimination.
+Reachability analysis.
+Tree-shaking-compatible architecture.
+Resource shrinking.
+Selective packaging.
+Dependency analysis.
+Native library selection.
+Release-specific optimization.
+3.1.4 Memory optimization
+Low-allocation APIs.
+Object reuse.
+Resource pooling.
+Memory-aware caching.
+Cache eviction.
+Lifecycle-aware cleanup.
+Automatic disposal.
+Memory-pressure adaptation.
+3.1.5 Lightweight defaults
+Minimal default runtime.
+No mandatory optional features.
+No unnecessary initialization.
+No unused background services.
+No unnecessary threads.
+No unnecessary caches.
+No forced compatibility layers.
+3.2 BIG CATEGORY: INDEPENDENT ARCHITECTURE
+3.2.1 Native ownership
+VAF must own:
+Core contracts.
+Framework runtime.
+UI composition.
+Component system.
+Layout engine.
+State engine.
+Rendering engine.
+Animation engine.
+Interaction engine.
+Navigation system.
+Lifecycle abstractions.
+Dependency injection.
+Application architecture.
+Developer-facing APIs.
+3.2.2 Independent implementations
+Independent component architecture.
+Independent layout implementation.
+Independent rendering abstractions.
+Independent state management.
+Independent reactive engine.
+Independent animation system.
+Independent navigation architecture.
+Independent testing infrastructure.
+Independent capability registry.
+Independent resource management.
+3.2.3 Platform integration
+Use native Android SDK and operating-system APIs.
+Access platform capabilities through controlled adapters.
+Isolate version-specific implementations.
+Keep system integrations replaceable.
+Avoid unnecessary external runtime dependencies.
+3.2.4 Dependency independence
+No mandatory external UI framework.
+No mandatory external application framework.
+No mandatory external state engine.
+No mandatory external navigation engine.
+No mandatory external rendering engine.
+No mandatory third-party runtime.
+External integrations must remain optional.
+3.3 BIG CATEGORY: COMPATIBILITY
+3.3.1 Android compatibility
+Android API-level support.
+Android SDK integration.
+Java interoperability.
+Kotlin interoperability.
+JVM compatibility.
+Android manifest integration.
+Android resource compatibility.
+Native library integration.
+Android system service integration.
+3.3.2 Build ecosystem compatibility
+Gradle integration.
+Kotlin Gradle Plugin compatibility.
+Maven dependency resolution.
+Maven repository distribution.
+Version catalogs.
+Dependency constraints.
+Build variants.
+Product flavors.
+Debug and release configurations.
+3.3.3 JavaScript and npm compatibility
+JavaScript runtime integration.
+TypeScript support.
+npm package metadata interpretation.
+Package dependency resolution.
+Package version management.
+JavaScript module loading.
+CommonJS compatibility where supported.
+ECMAScript module compatibility.
+TypeScript declaration integration.
+JavaScript-to-native communication.
+Native module bridges.
+Asynchronous bridge communication.
+Event-based communication.
+Promise interoperability.
+Package capability detection.
+Node.js API compatibility adapters where practical.
+Browser API compatibility adapters where practical.
+Native dependency resolution.
+Unsupported API reporting.
+Define compatibility levels:
+Directly supported.
+Supported through runtime implementation.
+Supported through native adapter.
+Requires package modification.
+Unsupported due to platform or runtime limitations.
+Never claim that all npm packages work unchanged. Provide a compatibility system that maximizes real-world interoperability without compromising the native framework.
+3.3.4 Third-party interoperability
+External SDK adapters.
+Java library integration.
+Kotlin library integration.
+Native C/C++ integration.
+JNI integration.
+HTTP service integration.
+Authentication provider integration.
+Database provider integration.
+Media provider integration.
+Optional ecosystem bridges.
+3.3.5 Compatibility management
+API compatibility validation.
+Binary compatibility validation.
+Version compatibility.
+Runtime capability detection.
+Graceful degradation.
+Deprecated API management.
+Migration utilities.
+Compatibility testing.
+3.4 BIG CATEGORY: PROFESSIONAL ENGINEERING
+3.4.1 Code quality
+Clean architecture.
+SOLID principles.
+Separation of concerns.
+Encapsulation.
+Cohesive modules.
+Explicit ownership.
+Strong type safety.
+Consistent naming.
+Maintainable abstractions.
+Minimal duplication.
+3.4.2 Reliability
+Predictable execution.
+Thread safety.
+Lifecycle safety.
+Resource safety.
+Error isolation.
+Exception handling.
+Cancellation handling.
+Recovery mechanisms.
+Deterministic testing.
+Defensive programming.
+3.4.3 API quality
+Consistent public contracts.
+Kotlin-friendly APIs.
+Java-friendly APIs.
+Clear configuration.
+Type-safe interfaces.
+Explicit defaults.
+Predictable behavior.
+Stable API boundaries.
+Compatibility guarantees.
+Deprecation policies.
+3.4.4 Quality assurance
+Unit testing.
+Integration testing.
+End-to-end testing.
+Regression testing.
+Stress testing.
+Performance testing.
+Security testing.
+Accessibility testing.
+Compatibility testing.
+Automated release validation.
+3.4.5 Documentation
+API references.
+Architecture documentation.
+Implementation documentation.
+Tutorials.
+Migration guides.
+Integration guides.
+Troubleshooting.
+Performance documentation.
+Testing documentation.
+Release documentation.
+3.5 BIG CATEGORY: HIGH PERFORMANCE
+3.5.1 Runtime optimization
+Adaptive scheduling.
+Lazy execution.
+Selective initialization.
+Structured concurrency.
+Workload classification.
+Execution prioritization.
+Task cancellation.
+Efficient dispatching.
+Minimal context switching.
+3.5.2 UI optimization
+Fine-grained invalidation.
+Incremental updates.
+Stable component identity.
+Selective recomposition.
+Efficient layout measurement.
+Layout caching.
+Render caching.
+Virtualized collections.
+Viewport-aware rendering.
+Frame-aware scheduling.
+3.5.3 Resource optimization
+Adaptive memory management.
+Resource pooling.
+Memory-pressure detection.
+Cache resizing.
+Lazy image decoding.
+Automatic resource disposal.
+CPU-aware scheduling.
+GPU-aware rendering.
+Thermal adaptation.
+Battery-aware background execution.
+3.5.4 Build optimization
+Incremental compilation.
+Build caching.
+Dead-code elimination.
+Resource shrinking.
+Bytecode optimization.
+Native optimization.
+Dependency minimization.
+Profile-guided optimization.
+Baseline profile integration.
+3.5.5 Performance verification
+Startup measurements.
+Memory measurements.
+Rendering measurements.
+CPU measurements.
+GPU measurements.
+Frame-time analysis.
+Battery measurements.
+Module-size analysis.
+Performance regression testing.
+4. COMPLETE FRAMEWORK FEATURE ARCHITECTURE
+Implement the following functionality as independently owned VAF systems.
+Every big category must contain its subcategories, every subcategory must contain concrete sub-subcategories, and every sub-subcategory must have implementation tasks, public APIs, tests and documentation.
+4.1 BIG CATEGORY: CORE FOUNDATION AND RUNTIME
+4.1.1 Core engine
+Core initialization.
+Application bootstrap.
+Framework initialization.
+Initialization ordering.
+Initialization validation.
+Runtime management.
+Runtime creation.
+Runtime configuration.
+Runtime state.
+Runtime shutdown.
+Configuration system.
+Typed configuration.
+Environment configuration.
+Runtime overrides.
+Configuration validation.
+Error infrastructure.
+Error types.
+Error propagation.
+Error recovery.
+Diagnostic reporting.
+Resource ownership.
+Resource registration.
+Resource lifecycle.
+Automatic disposal.
+Cleanup coordination.
+4.1.2 Capability architecture
+Capability registry.
+Capability definitions.
+Capability identifiers.
+Capability metadata.
+Capability versions.
+Capability resolution.
+Requirement detection.
+Dependency resolution.
+Conflict detection.
+Availability validation.
+Capability activation.
+Lazy activation.
+Explicit activation.
+Conditional activation.
+Deactivation.
+Capability discovery.
+Runtime inspection.
+Build-time inspection.
+Compatibility inspection.
+Diagnostic reporting.
+4.1.3 Module infrastructure
+Module lifecycle.
+Registration.
+Initialization.
+Activation.
+Shutdown.
+Module relationships.
+Dependency declarations.
+Dependency validation.
+Optional dependencies.
+Circular dependency detection.
+Module isolation.
+Public interfaces.
+Internal implementations.
+Service boundaries.
+Version isolation.
+4.1.4 Runtime services
+Event bus.
+Service registry.
+Dependency injection.
+Task coordination.
+Logging.
+Diagnostics.
+Resource management.
+Configuration management.
+4.2 BIG CATEGORY: NATIVE UI COMPOSITION ENGINE
+4.2.1 Declarative UI
+Component functions.
+Component declaration.
+Parameter management.
+Default parameters.
+Reusable components.
+Composition.
+Component tree.
+Nested composition.
+Conditional composition.
+Iterative composition.
+Composition management.
+Component identity.
+Composition lifecycle.
+Composition invalidation.
+Composition restoration.
+4.2.2 Reactive composition
+State observation.
+Dependency tracking.
+Observer registration.
+Observer disposal.
+Incremental updates.
+Change detection.
+Selective invalidation.
+Update scheduling.
+Optimization.
+Stable references.
+Skipping unchanged components.
+Composition caching.
+Minimal recomposition.
+4.2.3 Advanced composition
+Slot APIs.
+Composition-local values.
+Dynamic components.
+Component factories.
+Component inspection.
+Composition previews.
+Custom composition strategies.
+4.3 BIG CATEGORY: COMPONENT AND UI LIBRARY
+4.3.1 Basic components
+Text.
+Styled text.
+Rich text.
+Annotated text.
+Buttons.
+Standard buttons.
+Icon buttons.
+Floating buttons.
+Input.
+Text fields.
+Password fields.
+Search fields.
+Selection.
+Checkboxes.
+Radio controls.
+Switches.
+Segmented controls.
+4.3.2 Layout components
+Containers.
+Box.
+Row.
+Column.
+Stack.
+Collections.
+Lists.
+Lazy lists.
+Grids.
+Staggered grids.
+Scrolling.
+Vertical scrolling.
+Horizontal scrolling.
+Nested scrolling.
+Advanced layouts.
+Constraint layouts.
+Flow layouts.
+Adaptive layouts.
+Custom layouts.
+4.3.3 Material and interaction components
+Cards.
+Chips.
+Menus.
+Dialogs.
+Sheets.
+Snackbars.
+Tooltips.
+Badges.
+Progress indicators.
+Dividers.
+Navigation bars.
+Navigation drawers.
+Tabs.
+4.3.4 Advanced components
+Date pickers.
+Time pickers.
+Calendars.
+Carousels.
+Rating controls.
+Expandable panels.
+Tree views.
+Pagination.
+File selectors.
+Custom components.
+4.3.5 Component infrastructure
+Component themes.
+Component defaults.
+Accessibility semantics.
+Interaction states.
+Component factories.
+Component previews.
+Component testing.
+Component documentation.
+4.4 BIG CATEGORY: LAYOUT AND MEASUREMENT ENGINE
+4.4.1 Layout primitives
+Horizontal layout.
+Vertical layout.
+Stacked layout.
+Box layout.
+Overlay layout.
+Grid layout.
+Flow layout.
+Constraint layout.
+4.4.2 Measurement
+Measurement constraints.
+Intrinsic measurement.
+Minimum dimensions.
+Maximum dimensions.
+Content-based sizing.
+Parent-based sizing.
+Custom measurement policies.
+4.4.3 Placement and alignment
+Horizontal alignment.
+Vertical alignment.
+Baseline alignment.
+Relative placement.
+Weighted distribution.
+Spacing.
+Padding.
+Aspect ratios.
+4.4.4 Advanced layout
+Custom measurement.
+Custom placement.
+Subcomposition.
+Layout caching.
+Lazy measurement.
+Virtualization.
+Adaptive measurement.
+Nested layout optimization.
+4.5 BIG CATEGORY: MODIFIERS AND STYLING
+4.5.1 Visual modifiers
+Background.
+Foreground.
+Border.
+Shape.
+Clipping.
+Shadow.
+Elevation.
+Alpha.
+Rotation.
+Scaling.
+Translation.
+4.5.2 Layout modifiers
+Padding.
+Size.
+Constraints.
+Offset.
+Alignment.
+Weight.
+Aspect ratio.
+Fill behavior.
+4.5.3 Interaction modifiers
+Click handling.
+Long press.
+Pointer input.
+Focus.
+Hover.
+Scroll.
+Drag and drop.
+Semantics.
+4.5.4 Custom modifier architecture
+Modifier interfaces.
+Modifier chains.
+Modifier ordering.
+Modifier composition.
+Modifier inspection.
+Modifier optimization.
+4.6 BIG CATEGORY: DESIGN SYSTEM AND THEMING
+4.6.1 Color system
+Color palettes.
+Dynamic colors.
+Light colors.
+Dark colors.
+Semantic colors.
+Custom color tokens.
+4.6.2 Typography
+Font families.
+Font weights.
+Text styles.
+Font scaling.
+Typography tokens.
+4.6.3 Shape and elevation
+Shape definitions.
+Rounded corners.
+Custom shapes.
+Elevation levels.
+Surface definitions.
+4.6.4 Theme engine
+Theme providers.
+Theme inheritance.
+Nested themes.
+Runtime switching.
+Theme persistence.
+Theme extensions.
+High-contrast themes.
+Brand-specific themes.
+4.7 BIG CATEGORY: TEXT AND TYPOGRAPHY ENGINE
+4.7.1 Text rendering
+Text shaping.
+Glyph rendering.
+Font fallback.
+Unicode.
+Emoji.
+Bidirectional text.
+Script support.
+4.7.2 Text layout
+Measurement.
+Line breaking.
+Wrapping.
+Alignment.
+Line height.
+Letter spacing.
+Overflow.
+Ellipsis.
+4.7.3 Text editing
+Selection.
+Cursor management.
+Copy and paste.
+Undo and redo.
+Input transformations.
+Validation.
+Input filtering.
+Rich text editing.
+4.7.4 Text accessibility
+Screen-reader descriptions.
+Text scaling.
+Selection accessibility.
+RTL support.
+Localization.
+4.8 BIG CATEGORY: GRAPHICS AND RENDERING ENGINE
+4.8.1 Drawing engine
+Canvas.
+Paths.
+Lines.
+Points.
+Rectangles.
+Circles.
+Arcs.
+Polygons.
+Bézier curves.
+4.8.2 Painting
+Brushes.
+Gradients.
+Fills.
+Strokes.
+Blend modes.
+Color filters.
+Image shaders.
+Clipping.
+Masks.
+4.8.3 Rendering infrastructure
+Rendering pipeline.
+Display lists.
+Render nodes.
+Render layers.
+Hardware acceleration.
+GPU integration.
+Offscreen rendering.
+Frame synchronization.
+4.8.4 Graphics optimization
+Draw-call reduction.
+Render caching.
+Resource reuse.
+Texture management.
+Frame pacing.
+Rendering diagnostics.
+4.8.5 Vector and image graphics
+Vector graphics.
+SVG-compatible rendering.
+Raster rendering.
+Bitmap processing.
+Image transformations.
+Image filtering.
+Blur.
+Shadows.
+4.9 BIG CATEGORY: ANIMATION ENGINE
+4.9.1 Animation primitives
+Value animation.
+Property animation.
+Color animation.
+Size animation.
+Position animation.
+Rotation animation.
+Scale animation.
+Alpha animation.
+4.9.2 Transitions
+Enter transitions.
+Exit transitions.
+Content transitions.
+Visibility transitions.
+Shared-element transitions.
+Navigation transitions.
+4.9.3 Animation specifications
+Tween.
+Spring.
+Decay.
+Keyframes.
+Infinite animation.
+Repeating animation.
+Sequential animation.
+Parallel animation.
+4.9.4 Advanced animation
+Physics-based animation.
+Gesture-controlled animation.
+Custom specifications.
+Animation cancellation.
+Interruption handling.
+Synchronization.
+Reduced-motion support.
+4.10 BIG CATEGORY: INPUT, GESTURES AND INTERACTION
+4.10.1 Touch input
+Tap.
+Double tap.
+Long press.
+Drag.
+Drop.
+Swipe.
+Multi-touch.
+Pointer tracking.
+4.10.2 Advanced gestures
+Pinch.
+Zoom.
+Rotation.
+Nested gestures.
+Gesture arbitration.
+Gesture propagation.
+Cancellation.
+4.10.3 Input devices
+Touchscreen.
+Mouse.
+Trackpad.
+Keyboard.
+Stylus.
+Hover input.
+Game controller.
+4.10.4 Interaction infrastructure
+Focus management.
+Interaction states.
+Press states.
+Haptic feedback.
+Custom gesture recognition.
+Interaction testing.
+4.11 BIG CATEGORY: STATE AND REACTIVITY ENGINE
+4.11.1 State management
+Local state.
+Shared state.
+Global state.
+Immutable state.
+Mutable state.
+Derived state.
+Computed state.
+4.11.2 State observation
+Observable values.
+State subscriptions.
+Observers.
+State snapshots.
+Dependency tracking.
+Change detection.
+4.11.3 State architecture
+State hoisting.
+Unidirectional data flow.
+Event-driven state.
+State reducers.
+State transactions.
+State synchronization.
+4.11.4 State persistence
+Serialization.
+Restoration.
+Saved state.
+Process-death recovery.
+Configuration-change recovery.
+4.11.5 Reactive streams
+Stream creation.
+Transformation.
+Combination.
+Buffering.
+Debouncing.
+Throttling.
+Backpressure.
+Lifecycle-aware collection.
+4.12 BIG CATEGORY: NAVIGATION AND ROUTING
+4.12.1 Navigation infrastructure
+Navigation controller.
+Navigation graph.
+Destination registry.
+Route definitions.
+Typed arguments.
+Route serialization.
+4.12.2 Navigation behavior
+Back stack.
+Nested navigation.
+Multiple stacks.
+Conditional navigation.
+Navigation guards.
+Navigation restoration.
+4.12.3 External routing
+Deep links.
+App links.
+External intents.
+URI handling.
+Parameterized routes.
+4.12.4 Navigation experience
+Animated transitions.
+Predictive back.
+Back gesture.
+Navigation state persistence.
+Navigation testing.
+4.13 BIG CATEGORY: APPLICATION ARCHITECTURE AND LIFECYCLE
+4.13.1 Lifecycle management
+Application lifecycle.
+Activity lifecycle.
+Service lifecycle.
+Component lifecycle.
+Process lifecycle.
+Lifecycle observers.
+Lifecycle events.
+4.13.2 Application architecture
+MVVM support.
+MVI support.
+MVP support.
+Clean architecture support.
+Repository pattern.
+Use-case pattern.
+Event-driven architecture.
+4.13.3 ViewModel infrastructure
+ViewModel creation.
+ViewModel scopes.
+State retention.
+Saved state.
+Lifecycle integration.
+Process recovery.
+4.13.4 Dependency injection
+Constructor injection.
+Provider injection.
+Dependency graphs.
+Singleton scopes.
+Activity scopes.
+Feature scopes.
+Lazy providers.
+Dependency validation.
+4.13.5 Application management
+Initialization.
+Configuration.
+Shutdown.
+Process restoration.
+Configuration changes.
+Error recovery.
+4.14 BIG CATEGORY: DATABASE AND DATA PERSISTENCE
+4.14.1 Database engine
+SQLite integration.
+Database connections.
+Entity definitions.
+Schema generation.
+Schema validation.
+Versioning.
+4.14.2 Query system
+Typed queries.
+Query execution.
+Query builders.
+Relationships.
+Indexes.
+Constraints.
+Transactions.
+4.14.3 Migration infrastructure
+Schema migrations.
+Migration validation.
+Migration testing.
+Rollback strategies where supported.
+Database version upgrades.
+4.14.4 Reactive database
+Observable queries.
+Data invalidation.
+Reactive updates.
+Pagination.
+Transaction observation.
+4.14.5 Database security
+Encryption integration.
+Secure storage.
+Access control.
+Backup.
+Restoration.
+4.15 BIG CATEGORY: STORAGE AND SERIALIZATION
+4.15.1 Storage
+Key-value storage.
+Typed preferences.
+File storage.
+Internal storage.
+External storage.
+Cache storage.
+Temporary storage.
+4.15.2 Serialization
+JSON.
+XML.
+Binary formats.
+Custom serializers.
+Type-safe serialization.
+Versioned serialization.
+4.15.3 Data management
+Atomic writes.
+Transactional updates.
+Data migrations.
+Data consistency.
+Cache invalidation.
+Storage cleanup.
+4.15.4 Secure persistence
+Encryption.
+Key management.
+Secure preferences.
+Sensitive-data protection.
+Backup policies.
+4.16 BIG CATEGORY: NETWORKING AND COMMUNICATION
+4.16.1 HTTP engine
+HTTP requests.
+HTTP responses.
+Headers.
+Query parameters.
+Request bodies.
+Response bodies.
+Timeouts.
+Cancellation.
+4.16.2 API infrastructure
+REST.
+JSON.
+XML.
+Authentication.
+Authorization.
+Interceptors.
+Middleware.
+Error mapping.
+4.16.3 Communication protocols
+WebSockets.
+Server-sent events.
+Streaming.
+Multipart communication.
+File transfer.
+4.16.4 Network optimization
+Caching.
+Retry policies.
+Exponential backoff.
+Connection pooling.
+Request batching where appropriate.
+Offline-first operation.
+Connectivity monitoring.
+4.16.5 Network security
+TLS.
+Certificate validation.
+Certificate pinning.
+Proxy support.
+Secure authentication.
+Token refresh.
+Network diagnostics.
+4.17 BIG CATEGORY: CONCURRENCY AND ASYNCHRONOUS EXECUTION
+4.17.1 Task execution
+Asynchronous tasks.
+Structured concurrency.
+Task scopes.
+Task scheduling.
+Task prioritization.
+Task cancellation.
+4.17.2 Thread management
+Main thread.
+I/O execution.
+CPU execution.
+Background execution.
+Custom execution contexts.
+Thread safety.
+4.17.3 Synchronization
+Mutexes.
+Semaphores.
+Atomic operations.
+Locks.
+Concurrent collections.
+Critical sections.
+4.17.4 Reactive execution
+Channels.
+Streams.
+Event flows.
+Backpressure.
+Buffering.
+Combining streams.
+Transformations.
+4.17.5 Failure management
+Exception propagation.
+Cancellation propagation.
+Error recovery.
+Supervisor scopes.
+Task monitoring.
+4.18 BIG CATEGORY: BACKGROUND WORK AND SCHEDULING
+4.18.1 Task scheduling
+One-time work.
+Periodic work.
+Delayed work.
+Conditional work.
+Chained work.
+Unique work.
+4.18.2 Work constraints
+Network availability.
+Charging state.
+Battery state.
+Storage availability.
+Device idle state.
+Thermal conditions.
+4.18.3 Execution management
+Retry policies.
+Backoff.
+Progress tracking.
+Cancellation.
+Work persistence.
+Process recovery.
+4.18.4 Android integration
+JobScheduler integration.
+Foreground services.
+Background execution restrictions.
+Exact alarm integration.
+Platform scheduling adaptation.
+4.19 BIG CATEGORY: PAGING AND DATA COLLECTIONS
+4.19.1 Pagination
+Offset pagination.
+Cursor pagination.
+Keyset pagination.
+Network pagination.
+Database pagination.
+4.19.2 Incremental loading
+Lazy loading.
+Infinite scrolling.
+Prefetching.
+Page caching.
+Page invalidation.
+4.19.3 Load-state management
+Initial loading.
+Refreshing.
+Appending.
+Prepending.
+Empty states.
+Error states.
+Retry.
+4.19.4 Data transformations
+Page transformations.
+Separator generation.
+Source combination.
+Refresh synchronization.
+4.20 BIG CATEGORY: IMAGE AND MEDIA SYSTEM
+4.20.1 Image loading
+Image requests.
+Image decoding.
+Image caching.
+Memory cache.
+Disk cache.
+Placeholders.
+Error handling.
+4.20.2 Image processing
+Cropping.
+Resizing.
+Scaling.
+Rotation.
+Compression.
+Filtering.
+Transformation.
+Thumbnail generation.
+4.20.3 Audio
+Playback.
+Recording.
+Audio focus.
+Audio routing.
+Audio sessions.
+Media metadata.
+4.20.4 Video
+Playback.
+Recording.
+Streaming.
+Subtitles.
+Video controls.
+Media sessions.
+Playback state.
+4.20.5 Advanced media
+Playlists.
+Background playback.
+Media notifications.
+Media codecs.
+Transcoding integration.
+Media controllers.
+External playback devices.
+4.21 BIG CATEGORY: CAMERA AND IMAGING
+4.21.1 Camera management
+Camera discovery.
+Camera selection.
+Camera switching.
+Camera lifecycle.
+Camera permissions.
+4.21.2 Image capture
+Preview.
+Photo capture.
+Resolution selection.
+Focus.
+Exposure.
+Flash.
+Zoom.
+4.21.3 Video capture
+Video recording.
+Quality configuration.
+Audio recording.
+Capture lifecycle.
+Output management.
+4.21.4 Advanced camera
+Frame analysis.
+Real-time image processing.
+Concurrent cameras.
+Camera extensions.
+Camera resource management.
+4.22 BIG CATEGORY: ADAPTIVE UI AND MULTI-DEVICE SUPPORT
+4.22.1 Responsive interfaces
+Window metrics.
+Size classes.
+Dynamic resizing.
+Orientation.
+Adaptive navigation.
+Adaptive components.
+4.22.2 Foldables
+Fold posture.
+Hinge detection.
+Hinge-aware layout.
+Dual-screen composition.
+Folding transitions.
+4.22.3 Large screens
+Tablets.
+Desktop windowing.
+Multi-window.
+Keyboard and mouse.
+External displays.
+Resizable windows.
+4.22.4 Specialized devices
+Wearables.
+Automotive.
+Television.
+External display environments.
+Stylus devices.
+Game controllers.
+4.22.5 System UI integration
+Edge-to-edge.
+Window insets.
+System bars.
+Safe content regions.
+Picture-in-picture.
+Predictive back.
+4.23 BIG CATEGORY: ANDROID PLATFORM AND DEVICE INTEGRATION
+4.23.1 Application components
+Activities.
+Services.
+Broadcast receivers.
+Content providers.
+Intents.
+Intent filters.
+4.23.2 Hardware
+Bluetooth.
+NFC.
+USB.
+Wi-Fi.
+Sensors.
+Accelerometer.
+Gyroscope.
+Magnetometer.
+Proximity sensor.
+Light sensor.
+4.23.3 Device services
+Location.
+Battery.
+Connectivity.
+Clipboard.
+Vibration.
+Haptics.
+Audio.
+Display.
+Package management.
+4.23.4 Device capabilities
+Runtime capability detection.
+Hardware availability.
+API-level detection.
+Permission availability.
+Feature compatibility.
+Device-specific adaptation.
+4.24 BIG CATEGORY: SECURITY AND PERMISSIONS
+4.24.1 Permission management
+Runtime permissions.
+Permission declarations.
+Permission requests.
+Permission rationale.
+Permission revocation.
+Restricted permissions.
+4.24.2 Authentication
+Biometric authentication.
+Fingerprint integration.
+Device credential integration.
+Session management.
+Authentication providers.
+4.24.3 Cryptography
+Encryption.
+Decryption.
+Secure key management.
+Android Keystore.
+Cryptographic operations.
+Secure random generation.
+4.24.4 Application security
+Secure networking.
+Certificate validation.
+Sensitive-data handling.
+Secure storage.
+Integrity validation.
+Security diagnostics.
+4.24.5 Privacy
+Data access controls.
+Data minimization.
+Permission transparency.
+Secure logging.
+Data deletion.
+Backup protection.
+4.25 BIG CATEGORY: NOTIFICATIONS AND APPLICATION SERVICES
+4.25.1 Notifications
+Local notifications.
+Scheduled notifications.
+Notification channels.
+Notification groups.
+Interactive actions.
+Rich notifications.
+Progress notifications.
+4.25.2 Notification management
+Notification permissions.
+Notification updates.
+Notification cancellation.
+Badges.
+Messaging notifications.
+Foreground service notifications.
+4.25.3 Application services
+Background services.
+Bound services.
+Service communication.
+Service lifecycle.
+Service binding.
+Service recovery.
+4.25.4 Application integration
+App shortcuts.
+Dynamic shortcuts.
+App widgets.
+Pinned shortcuts.
+Sharing targets.
+4.26 BIG CATEGORY: ACCESSIBILITY AND INTERNATIONALIZATION
+4.26.1 Accessibility
+Semantic trees.
+Accessibility nodes.
+Screen-reader descriptions.
+TalkBack compatibility.
+Accessibility actions.
+Focus traversal.
+4.26.2 Input accessibility
+Keyboard navigation.
+Switch access.
+Voice access compatibility.
+Touch target validation.
+Focus management.
+4.26.3 Visual accessibility
+High contrast.
+Dynamic font scaling.
+Reduced motion.
+Color-independent indicators.
+Accessible typography.
+4.26.4 Internationalization
+Localization.
+Locale switching.
+Language resources.
+Pluralization.
+Date formatting.
+Number formatting.
+Currency formatting.
+RTL.
+Unicode.
+4.27 BIG CATEGORY: TESTING AND QUALITY ASSURANCE
+4.27.1 Unit testing
+Core tests.
+Runtime tests.
+Component tests.
+State tests.
+Layout tests.
+Animation tests.
+Utility tests.
+4.27.2 Integration testing
+Module integration.
+Lifecycle integration.
+Database integration.
+Network integration.
+Platform integration.
+Dependency integration.
+4.27.3 UI testing
+Component interaction.
+Gesture testing.
+Navigation testing.
+Screenshot testing.
+Golden-image testing.
+Accessibility testing.
+4.27.4 Runtime testing
+Concurrency testing.
+Cancellation testing.
+Memory testing.
+Performance testing.
+Stress testing.
+Process recovery testing.
+4.27.5 Test infrastructure
+Test fixtures.
+Mocking.
+Fakes.
+Deterministic clocks.
+Test dispatchers.
+Emulator testing.
+Physical-device testing.
+Automated reports.
+4.28 BIG CATEGORY: DEVELOPER TOOLS AND DIAGNOSTICS
+4.28.1 UI development
+UI previews.
+Interactive previews.
+Component previews.
+Theme previews.
+Animation previews.
+4.28.2 Inspection
+Layout inspector.
+Component tree inspector.
+State inspector.
+Navigation inspector.
+Database inspector.
+Network inspector.
+4.28.3 Diagnostics
+Structured logging.
+Error reports.
+Crash diagnostics.
+Performance traces.
+Memory diagnostics.
+Rendering diagnostics.
+Recomposition diagnostics.
+4.28.4 Development integration
+IDE integration.
+Code completion.
+Code generation.
+Compiler integration.
+Annotation processing.
+API documentation generation.
+Build diagnostics.
+4.29 BIG CATEGORY: PERFORMANCE AND RESOURCE MANAGEMENT
+4.29.1 Startup optimization
+Initialization minimization.
+Lazy startup.
+Startup profiling.
+Dependency minimization.
+Startup tracing.
+4.29.2 Memory optimization
+Allocation tracking.
+Object pooling.
+Cache policies.
+Leak detection.
+Memory-pressure response.
+Resource disposal.
+4.29.3 Rendering optimization
+Frame pacing.
+Render caching.
+GPU utilization.
+Draw-call optimization.
+Jank detection.
+Refresh-rate adaptation.
+4.29.4 Runtime optimization
+Scheduling.
+Concurrency.
+Task prioritization.
+CPU usage.
+Background workload control.
+Thermal adaptation.
+4.29.5 Automated performance management
+Performance budgets.
+Benchmark baselines.
+Regression detection.
+Optimization reports.
+Device-class profiling.
+Performance recommendations.
+4.30 BIG CATEGORY: BUILD, COMPILATION AND DISTRIBUTION
+4.30.1 Build infrastructure
+Gradle integration.
+Build configuration.
+Build variants.
+Product flavors.
+Dependency management.
+Version catalogs.
+4.30.2 Compilation
+Kotlin compilation.
+Java interoperability.
+Bytecode analysis.
+Code generation.
+Incremental compilation.
+Compiler validation.
+4.30.3 Optimization
+Code shrinking.
+Resource shrinking.
+Dead-code elimination.
+R8 integration.
+Native library optimization.
+Build caching.
+Profile-guided optimization.
+4.30.4 SDK distribution
+Independent artifacts.
+Core artifact.
+UI artifacts.
+Optional feature artifacts.
+Compatibility artifacts.
+Testing artifacts.
+Development artifacts.
+BOM.
+Version alignment.
+Dependency metadata.
+4.30.5 Publishing
+Maven repositories.
+Maven Central readiness.
+POM metadata.
+Sources JAR.
+Documentation JAR.
+Signing.
+Checksums.
+Release validation.
+Semantic versioning.
+4.31 BIG CATEGORY: MODULARIZATION AND EXTENSIBILITY
+4.31.1 Module architecture
+Core modules.
+Platform modules.
+UI modules.
+Data modules.
+Feature modules.
+Integration modules.
+Testing modules.
+4.31.2 Extension infrastructure
+Extension APIs.
+Plugin registration.
+Service discovery.
+Custom providers.
+Runtime extension points.
+Module factories.
+4.31.3 Custom implementations
+Custom components.
+Custom layouts.
+Custom modifiers.
+Custom renderers.
+Custom schedulers.
+Custom serializers.
+Custom persistence providers.
+4.31.4 Integration architecture
+Optional adapters.
+Compatibility contracts.
+Integration lifecycle.
+Capability negotiation.
+Error isolation.
+4.32 BIG CATEGORY: ADVANCED APPLICATION CAPABILITIES
+4.32.1 Document management
+File selection.
+Document providers.
+PDF integration.
+Printing.
+Document sharing.
+File metadata.
+4.32.2 Speech and language
+Speech recognition integration.
+Text-to-speech integration.
+Language detection integration.
+Voice interaction.
+4.32.3 Machine learning
+On-device inference integration.
+Model loading.
+Model lifecycle.
+Hardware acceleration.
+Model resource management.
+Optional external inference providers.
+4.32.4 Location and activity
+Geolocation.
+Geofencing.
+Activity recognition.
+Location tracking.
+Location permissions.
+4.32.5 Specialized platform services
+Credential management.
+Account management.
+Health and fitness data integration.
+Device-to-device communication.
+Cross-device synchronization.
+4.33 BIG CATEGORY: OPTIONAL AI AND AGENT INFRASTRUCTURE
+AI functionality must be an optional capability ecosystem. It must not increase the size or runtime requirements of applications that do not use it.
+4.33.1 Agent runtime
+Agent definitions.
+Agent execution.
+Agent lifecycle.
+Agent configuration.
+Agent identity.
+Agent state.
+Agent coordination.
+4.33.2 Tools and capabilities
+Tool definitions.
+Tool registration.
+Tool execution.
+Tool validation.
+Tool permissions.
+Tool result handling.
+Tool discovery.
+4.33.3 Workflows
+Sequential workflows.
+Parallel workflows.
+Conditional workflows.
+Workflow state.
+Workflow persistence.
+Workflow recovery.
+Workflow cancellation.
+4.33.4 Memory and sessions
+Session management.
+Conversation history.
+Short-term memory.
+Long-term memory abstractions.
+Memory persistence.
+Memory retrieval.
+Context management.
+4.33.5 Model integrations
+Remote model providers.
+Local model providers.
+Streaming responses.
+Structured outputs.
+Function calling.
+Model capability detection.
+Token and resource management.
+4.33.6 Security
+Tool authorization.
+Execution isolation.
+Data protection.
+Secret management.
+Audit logging.
+Resource limits.
+4.34 BIG CATEGORY: DOCUMENTATION AND DEVELOPER EXPERIENCE
+4.34.1 Documentation
+Getting started.
+Installation.
+Architecture.
+API reference.
+Component reference.
+Module reference.
+Tutorials.
+Migration guides.
+4.34.2 Developer experience
+Consistent APIs.
+Predictable configuration.
+Useful errors.
+IDE assistance.
+Code completion.
+Sample projects.
+Example applications.
+4.34.3 Maintenance documentation
+Release notes.
+Compatibility matrices.
+Deprecation policies.
+Security advisories.
+Known limitations.
+Troubleshooting.
+Contribution guidelines.
+4.35 BIG CATEGORY: PRODUCTION READINESS AND LONG-TERM MAINTENANCE
+4.35.1 Stability
+API stability.
+Binary compatibility.
+Runtime stability.
+Resource safety.
+Lifecycle safety.
+Thread safety.
+4.35.2 Release management
+Semantic versioning.
+Release channels.
+Version validation.
+Release signing.
+Artifact verification.
+Changelog generation.
+4.35.3 Security and compliance
+Dependency auditing.
+License auditing.
+Security testing.
+Vulnerability management.
+Supply-chain verification.
+Secure publishing.
+4.35.4 Maintenance
+Technical debt management.
+Deprecation management.
+Migration support.
+Regression prevention.
+Documentation maintenance.
+Long-term compatibility.
+
+5. ADVANCED ADAPTIVE CAPABILITY ARCHITECTURE
+Build a dedicated Adaptive Capability Architecture (ACA) that controls how VAF features are discovered, selected, resolved, activated, executed and optimized.
+5.1 Capability registry
+Register available capabilities.
+Define capability identifiers.
+Define versions.
+Define dependencies.
+Define optional requirements.
+Define resource profiles.
+Define platform requirements.
+Define compatibility information.
+5.2 Dependency resolver
+Resolve required modules.
+Detect missing dependencies.
+Detect circular dependencies.
+Detect conflicts.
+Resolve compatible versions.
+Distinguish mandatory and optional dependencies.
+Generate dependency graphs.
+5.3 Build-time capability analysis
+Analyze application usage.
+Identify referenced capabilities.
+Identify reachable code.
+Identify unused modules.
+Identify unused resources.
+Generate optimization metadata.
+Produce dependency reports.
+5.4 Runtime capability manager
+Activate required capabilities.
+Initialize services lazily.
+Manage feature lifecycles.
+Dispose unused resources.
+Observe runtime requirements.
+Detect unavailable features.
+Handle capability failures.
+5.5 Adaptive optimization engine
+Monitor device capabilities.
+Monitor workload.
+Monitor memory pressure.
+Monitor thermal state.
+Monitor battery conditions.
+Adjust scheduling.
+Adjust cache policies.
+Adjust resource allocation.
+Optimize nonessential operations.
+5.6 Performance and diagnostics
+Capability activation tracing.
+Module initialization tracing.
+Resource usage reports.
+Dependency analysis.
+Runtime performance analysis.
+Optimization recommendations.
+Important: Do not dynamically unload executable code or remove active functionality unsafely. Use build-time elimination, controlled activation, lifecycle-safe disposal and supported runtime mechanisms.
+6. TECHNICAL ARCHITECTURE AND PROJECT STRUCTURE
+Design a clean multi-module repository with clearly defined ownership.
+Recommended initial architecture:
+vaf-core
+Fundamental contracts.
+Core runtime.
+Configuration.
+Resource ownership.
+Capability abstractions.
+vaf-runtime
+Execution.
+Scheduling.
+Event infrastructure.
+Runtime management.
+vaf-platform-android
+Android system integration.
+Lifecycle.
+Permissions.
+Device capabilities.
+vaf-ui-core
+UI contracts.
+Composition.
+Component identity.
+UI state integration.
+vaf-ui-layout
+Measurement.
+Layout.
+Placement.
+Constraints.
+vaf-ui-rendering
+Rendering.
+Graphics.
+Drawing.
+Frame management.
+vaf-ui-components
+Standard components.
+Component primitives.
+Design system.
+vaf-ui-animation
+Animation.
+Transitions.
+Physics.
+vaf-ui-input
+Gestures.
+Pointer input.
+Focus.
+Interaction.
+vaf-state
+State.
+Reactivity.
+Observation.
+vaf-navigation
+Routing.
+Back stack.
+Deep links.
+vaf-lifecycle
+Lifecycle contracts.
+Lifecycle management.
+vaf-data-core
+Repository contracts.
+Data abstractions.
+vaf-database
+SQLite integration.
+Query infrastructure.
+vaf-storage
+Preferences.
+Files.
+Serialization.
+vaf-network
+HTTP.
+Communication.
+Network policies.
+vaf-concurrency
+Tasks.
+Scheduling.
+Streams.
+vaf-background
+Persistent work.
+Job scheduling.
+vaf-paging
+Pagination.
+Incremental data.
+vaf-media
+Audio.
+Video.
+Image management.
+vaf-camera
+Camera functionality.
+vaf-security
+Encryption.
+Permissions.
+Secure storage.
+vaf-notifications
+Notifications.
+Application services.
+vaf-accessibility
+Semantics.
+Accessibility services.
+vaf-adaptive
+Responsive UI.
+Foldables.
+Large screens.
+vaf-testing
+Testing APIs.
+Test infrastructure.
+vaf-diagnostics
+Logging.
+Inspection.
+Profiling.
+vaf-performance
+Monitoring.
+Optimization.
+vaf-compat
+Optional compatibility adapters.
+vaf-ai
+Optional AI and agent infrastructure.
+vaf-bom
+Version alignment.
+vaf-gradle-plugin
+Optional build tooling.
+This is an initial logical module map, not an instruction to create dozens of empty projects immediately.
+Refine the final physical module structure according to actual implementation boundaries, dependency graphs, distribution needs and maintenance costs.
+6.1 Dependency rules
+Core must not depend on UI.
+Core must not depend on database.
+Core must not depend on networking.
+Core must not depend on media.
+Core must not depend on camera.
+Core must not depend on AI.
+Optional modules must not become mandatory dependencies.
+Platform implementations must depend on appropriate contracts, not the reverse.
+Public APIs must not expose internal implementation details.
+Compatibility adapters must not control foundational architecture.
+Avoid circular dependencies.
+Avoid duplicate implementations.
+6.2 Distribution strategy
+Provide:
+Core-only installation.
+UI installation.
+UI plus selected capabilities.
+Full SDK installation.
+Optional integrations.
+Testing dependencies.
+Development tooling.
+Use independent artifacts, dependency metadata, version alignment, clear documentation and automatic dependency resolution.
+The full SDK may offer convenient aggregate dependencies, but individual artifacts must remain independently consumable.
+
+7. IMPLEMENTATION STRATEGY — BUILD FROM ZERO TO PRODUCTION
+Follow this development strategy without skipping phases.
+PHASE 00 — REPOSITORY DISCOVERY AND PROJECT AUDIT
+Subcategories
+Existing project inspection.
+Inspect repository.
+Inspect source files.
+Inspect build scripts.
+Inspect dependencies.
+Inspect current modules.
+Architecture assessment.
+Identify existing functionality.
+Identify duplicated systems.
+Identify missing systems.
+Identify architectural problems.
+Baseline verification.
+Execute available builds.
+Execute available tests.
+Inspect compilation errors.
+Record performance baseline.
+Deliverables
+Repository report.
+Existing functionality inventory.
+Technical debt report.
+Dependency report.
+Build and test baseline.
+Implementation gap analysis.
+Do not delete or replace working functionality without understanding its purpose and impact.
+PHASE 01 — REQUIREMENTS AND FEATURE DECOMPOSITION
+Subcategories
+Feature inventory.
+Enumerate all big categories.
+Enumerate every subcategory.
+Enumerate every sub-subcategory.
+Requirement classification.
+Core.
+Standard.
+Optional.
+Platform-specific.
+Development-only.
+Acceptance criteria.
+Expected behavior.
+Public APIs.
+Error behavior.
+Performance requirements.
+Test requirements.
+Deliverables
+Complete feature matrix.
+Feature identifiers.
+Dependency matrix.
+Acceptance criteria.
+Prioritization.
+Traceability matrix.
+PHASE 02 — ARCHITECTURAL DESIGN
+Subcategories
+System architecture.
+Layer definitions.
+Module ownership.
+Dependency direction.
+Public contracts.
+Runtime architecture.
+Initialization.
+Lifecycle.
+Execution.
+Resource management.
+Capability architecture.
+Registry.
+Resolver.
+Loader.
+Optimizer.
+Compatibility architecture.
+Platform adapters.
+External integrations.
+Version management.
+Deliverables
+Architecture specification.
+Module dependency diagrams.
+Runtime diagrams.
+API design.
+ADR documents.
+Risk analysis.
+PHASE 03 — BUILD INFRASTRUCTURE
+Subcategories
+Gradle architecture.
+Root configuration.
+Module configuration.
+Convention plugins.
+Dependency catalogs.
+Compilation.
+Kotlin.
+Java interoperability.
+Compiler configuration.
+Static analysis.
+Publishing.
+Artifact configuration.
+Versioning.
+Metadata.
+Signing.
+Build optimization.
+Incremental compilation.
+Caching.
+Dependency minimization.
+Deliverables
+Reproducible build.
+Validated module structure.
+Build conventions.
+Dependency policies.
+Publishing infrastructure.
+PHASE 04 — CORE AND RUNTIME IMPLEMENTATION
+Subcategories
+Core contracts.
+Initialization.
+Configuration.
+Resource ownership.
+Error handling.
+Runtime execution.
+Event infrastructure.
+Capability registry.
+Dependency resolver.
+Lifecycle management.
+Deliverables
+Working core.
+Runtime implementation.
+Public API documentation.
+Unit and integration tests.
+PHASE 05 — STATE AND REACTIVE ENGINE
+Subcategories
+State primitives.
+State observation.
+Derived state.
+Transactions.
+Reactive streams.
+Lifecycle integration.
+Persistence and restoration.
+Performance optimization.
+Deliverables
+Independent state engine.
+State APIs.
+Reactive functionality.
+Deterministic tests.
+PHASE 06 — NATIVE UI FOUNDATION
+Subcategories
+Component model.
+Composition engine.
+Component identity.
+Composition lifecycle.
+State integration.
+Recomposition.
+Modifier system.
+Component inspection.
+Deliverables
+Working UI foundation.
+Component APIs.
+Composition tests.
+UI architecture documentation.
+PHASE 07 — LAYOUT AND MEASUREMENT
+Subcategories
+Layout primitives.
+Measurement constraints.
+Alignment.
+Placement.
+Custom layouts.
+Lazy layouts.
+Virtualization.
+Layout caching.
+Deliverables
+Native layout engine.
+Measurement infrastructure.
+Layout testing.
+Performance benchmarks.
+PHASE 08 — RENDERING AND GRAPHICS
+Subcategories
+Rendering pipeline.
+Canvas.
+Drawing primitives.
+Paths.
+Gradients.
+Clipping.
+GPU integration.
+Hardware acceleration.
+Frame synchronization.
+Rendering diagnostics.
+Deliverables
+Working rendering engine.
+Graphics APIs.
+Rendering benchmarks.
+Visual regression tests.
+PHASE 09 — COMPONENT LIBRARY AND DESIGN SYSTEM
+Subcategories
+Basic components.
+Inputs.
+Selection controls.
+Containers.
+Collections.
+Menus.
+Dialogs.
+Navigation components.
+Theming.
+Typography.
+Accessibility.
+Component previews.
+Deliverables
+Complete standard component library.
+Design system.
+Component documentation.
+Component tests.
+PHASE 10 — ANIMATION AND INTERACTION
+Subcategories
+Animation primitives.
+Transitions.
+Physics-based animation.
+Gestures.
+Pointer input.
+Focus.
+Keyboard input.
+Haptics.
+Nested interactions.
+Performance optimization.
+Deliverables
+Animation engine.
+Interaction engine.
+Gesture APIs.
+Animation and interaction tests.
+PHASE 11 — NAVIGATION AND APPLICATION ARCHITECTURE
+Subcategories
+Routing.
+Navigation graph.
+Back stack.
+Deep links.
+Navigation transitions.
+Lifecycle integration.
+ViewModel infrastructure.
+Dependency injection.
+Application state.
+Process restoration.
+Deliverables
+Navigation system.
+Application architecture APIs.
+Lifecycle infrastructure.
+Integration tests.
+PHASE 12 — DATA, DATABASE AND STORAGE
+Subcategories
+Database.
+SQLite integration.
+Query system.
+Schema migrations.
+Transactions.
+Preferences.
+File storage.
+Serialization.
+Encryption.
+Backup and restoration.
+Deliverables
+Data infrastructure.
+Persistence modules.
+Database tests.
+Storage documentation.
+PHASE 13 — NETWORKING AND CONCURRENCY
+Subcategories
+HTTP engine.
+API infrastructure.
+Authentication.
+WebSockets.
+Streaming.
+Task execution.
+Structured concurrency.
+Thread management.
+Reactive streams.
+Cancellation and error handling.
+Deliverables
+Networking infrastructure.
+Concurrency infrastructure.
+API examples.
+Integration and stress tests.
+PHASE 14 — BACKGROUND EXECUTION AND PAGING
+Subcategories
+Work scheduling.
+Persistent jobs.
+Work constraints.
+Retries.
+Recovery.
+Pagination.
+Incremental loading.
+Prefetching.
+Load-state management.
+Deliverables
+Background work module.
+Paging module.
+Scheduling tests.
+Process-recovery tests.
+PHASE 15 — MEDIA AND DEVICE CAPABILITIES
+Subcategories
+Image loading.
+Image processing.
+Audio.
+Video.
+Camera.
+Sensors.
+Bluetooth.
+NFC.
+Location.
+Device services.
+Deliverables
+Media modules.
+Camera module.
+Device integration modules.
+Hardware compatibility tests.
+PHASE 16 — SECURITY AND PLATFORM INTEGRATION
+Subcategories
+Permissions.
+Keystore.
+Cryptography.
+Authentication.
+Secure networking.
+Notifications.
+Application services.
+System integration.
+Privacy.
+Platform compatibility.
+Deliverables
+Security infrastructure.
+Platform integration APIs.
+Permission tests.
+Security audit.
+PHASE 17 — ADAPTIVE UI AND ACCESSIBILITY
+Subcategories
+Responsive interfaces.
+Foldable devices.
+Tablets.
+Desktop windowing.
+External displays.
+Multi-window.
+Accessibility semantics.
+Screen readers.
+Localization.
+RTL.
+Deliverables
+Adaptive UI infrastructure.
+Accessibility implementation.
+Multi-device testing.
+Localization validation.
+PHASE 18 — DEVELOPER TOOLS AND TESTING
+Subcategories
+UI previews.
+Layout inspection.
+State inspection.
+Diagnostics.
+Logging.
+Profiling.
+Unit testing.
+Integration testing.
+UI testing.
+Screenshot testing.
+Performance testing.
+Documentation generation.
+Deliverables
+Developer tooling.
+Testing infrastructure.
+Diagnostic systems.
+Documentation tools.
+PHASE 19 — COMPATIBILITY AND ECOSYSTEM INTEGRATION
+Subcategories
+Java compatibility.
+Kotlin compatibility.
+JVM compatibility.
+Android platform compatibility.
+Native library integration.
+JavaScript runtime.
+TypeScript integration.
+npm package support.
+External SDK adapters.
+Migration tools.
+Deliverables
+Compatibility matrix.
+Interoperability APIs.
+Adapter infrastructure.
+Package compatibility tests.
+Documented limitations.
+PHASE 20 — OPTIONAL ADVANCED CAPABILITIES
+Subcategories
+AI runtime.
+Agent architecture.
+Tool execution.
+Workflow orchestration.
+Model integrations.
+Speech services.
+Machine learning.
+Advanced document handling.
+Cross-device capabilities.
+Deliverables
+Independently consumable advanced modules.
+Optional integrations.
+Resource and security validation.
+PHASE 21 — PERFORMANCE AND RESOURCE OPTIMIZATION
+Subcategories
+Startup.
+UI composition.
+Layout.
+Rendering.
+Memory.
+CPU.
+GPU.
+Background execution.
+Battery.
+Thermal adaptation.
+Build size.
+Runtime overhead.
+Deliverables
+Performance benchmarks.
+Resource budgets.
+Regression reports.
+Optimization implementation.
+Before-and-after measurements.
+PHASE 22 — DISTRIBUTION AND RELEASE
+Subcategories
+SDK packaging.
+Independent artifacts.
+BOM.
+Maven publishing.
+Version alignment.
+API compatibility.
+Binary compatibility.
+Release signing.
+Documentation publishing.
+Release automation.
+Deliverables
+Complete SDK distribution.
+Publishing configuration.
+Installation documentation.
+Release validation.
+PHASE 23 — FINAL PRODUCTION VALIDATION
+Subcategories
+Full feature audit.
+Architecture audit.
+Dependency audit.
+Security audit.
+Compatibility audit.
+Performance audit.
+Memory audit.
+Testing audit.
+Documentation audit.
+Release audit.
+Deliverables
+Final architecture report.
+Complete feature implementation matrix.
+Test results.
+Performance report.
+Compatibility report.
+Known limitations.
+Production-readiness assessment.
+Final release candidate.
+
+8. IMPLEMENTATION RULES
+8.1 No superficial implementation
+A feature is not complete because:
+A class exists.
+An interface exists.
+A method returns a placeholder.
+Documentation describes the feature.
+A module compiles without actual behavior.
+A sample demonstrates only a simplified scenario.
+A feature is complete only when its required behavior is implemented, integrated, tested, documented and verified.
+8.2 No fake functionality
+No empty implementations presented as complete.
+No hardcoded success responses.
+No fake performance results.
+No placeholder logic in production APIs.
+No unimplemented methods silently returning defaults.
+No tests that merely assert that an object exists.
+8.3 No unnecessary complexity
+Do not create abstractions without a real purpose.
+Do not duplicate functionality.
+Do not create modules solely to increase module count.
+Do not add dependencies without justification.
+Do not add background work without a requirement.
+Do not initialize optional systems automatically.
+8.4 No incomplete phases
+Each phase must be completed and verified before its dependent phases proceed.
+When a dependency requires earlier functionality, establish the required contract first and implement the complete dependency according to the roadmap.
+8.5 Continuous repository integrity
+Preserve working functionality.
+Avoid destructive changes.
+Keep builds reproducible.
+Maintain test coverage.
+Document architectural decisions.
+Track unfinished tasks.
+Keep the repository in a buildable state.
+Do not claim completion without evidence.
+9. IMPLEMENTATION QUALITY GATES
+Every feature must pass these gates.
+Gate 1 — Architecture
+Correct module ownership.
+Correct dependency direction.
+No architectural violations.
+No unnecessary external dependencies.
+Gate 2 — API
+Public API designed.
+Consistent naming.
+Type safety.
+Kotlin and Java interoperability where applicable.
+Error behavior defined.
+Gate 3 — Implementation
+Real functionality.
+Correct lifecycle.
+Resource ownership.
+Failure handling.
+Platform integration.
+Gate 4 — Testing
+Unit tests.
+Integration tests.
+Edge cases.
+Error cases.
+Regression tests.
+Gate 5 — Performance
+Allocation analysis.
+Memory analysis.
+Execution analysis.
+Startup analysis where relevant.
+Benchmark evidence.
+Gate 6 — Documentation
+API reference.
+Usage examples.
+Architecture explanation.
+Configuration.
+Known limitations.
+Gate 7 — Integration
+Dependency verification.
+Module integration.
+Application-level validation.
+Compatibility verification.
+Gate 8 — Acceptance
+Acceptance criteria satisfied.
+No unresolved critical defects.
+Feature status updated.
+Evidence recorded.
+A failed quality gate blocks completion.
+10. PERFORMANCE ENGINEERING REQUIREMENTS
+Performance must be an engineering discipline, not a marketing claim.
+10.1 Benchmark dimensions
+Measure:
+Application startup.
+Cold startup.
+Warm startup.
+Framework initialization.
+UI rendering.
+Frame timing.
+Jank.
+Memory allocation.
+Peak memory.
+Retained memory.
+CPU usage.
+GPU usage.
+Battery consumption.
+Build time.
+APK and AAB size.
+Individual module size.
+10.2 Benchmark methodology
+Use reproducible test applications.
+Compare equivalent functionality.
+Use identical device conditions.
+Test low-end, mid-range and flagship devices.
+Repeat measurements.
+Record median and percentile results.
+Record tool versions and device information.
+Compare release builds.
+Include uncertainty and limitations.
+10.3 Automatic optimization
+Detect bottlenecks.
+Identify unnecessary allocations.
+Identify expensive recomposition.
+Identify unnecessary initialization.
+Identify excessive rendering.
+Identify oversized dependencies.
+Identify unnecessary background activity.
+Recommend measurable improvements.
+Never sacrifice correctness, security, accessibility or application behavior for benchmark improvements.
+11. API AND SDK DESIGN REQUIREMENTS
+11.1 API principles
+Simple public APIs.
+Predictable behavior.
+Consistent conventions.
+Strong typing.
+Minimal configuration.
+Explicit lifecycle.
+Clear error handling.
+Safe defaults.
+Extensibility.
+Documentation.
+11.2 API layers
+Public API.
+Internal implementation.
+Platform integration.
+Optional adapters.
+Development-only APIs.
+Experimental APIs.
+11.3 Compatibility
+Semantic versioning.
+API compatibility checks.
+Binary compatibility checks.
+Controlled deprecations.
+Migration utilities.
+Documented breaking changes.
+12. PROJECT DOCUMENTATION AND TRACKING
+Maintain the following documents throughout implementation:
+README.md
+VAF_MASTER_SPECIFICATION.md
+ARCHITECTURE.md
+MODULE_ARCHITECTURE.md
+DEPENDENCY_POLICY.md
+FEATURE_CATALOG.md
+FEATURE_IMPLEMENTATION_MATRIX.md
+API_DESIGN.md
+CAPABILITY_ARCHITECTURE.md
+RUNTIME_ARCHITECTURE.md
+UI_ENGINE_ARCHITECTURE.md
+PERFORMANCE_STRATEGY.md
+COMPATIBILITY_MATRIX.md
+SECURITY_POLICY.md
+TESTING_STRATEGY.md
+BUILD_AND_PUBLISHING.md
+CONTRIBUTING.md
+CHANGELOG.md
+ROADMAP.md
+KNOWN_LIMITATIONS.md
+12.1 Feature implementation statuses
+Use these statuses:
+NOT_STARTED
+ANALYSIS
+DESIGNED
+IN_PROGRESS
+IMPLEMENTED
+TESTING
+VERIFIED
+DOCUMENTED
+COMPLETE
+BLOCKED
+DEFERRED
+Only mark a feature COMPLETE after all quality gates have passed.
+Track each feature using a stable identifier, such as:
+VAF-UI-001 VAF-STATE-001 VAF-RENDER-001 VAF-NAV-001 VAF-DATA-001
+Every implementation must be traceable to its original requirement.
+13. REQUIRED DEVELOPMENT WORKFLOW
+Follow this exact process for each implementation unit:
+ANALYZE — Understand requirements and existing code.
+DECOMPOSE — Identify subcategories and individual capabilities.
+DESIGN — Define architecture, contracts and dependencies.
+IMPLEMENT — Write the actual production code.
+INSPECT — Review the implementation and architectural impact.
+TEST — Execute relevant tests.
+OPTIMIZE — Address measured inefficiencies.
+DOCUMENT — Update technical and API documentation.
+VERIFY — Confirm acceptance criteria.
+RECORD — Update implementation status and remaining work.
+CONTINUE — Move to the next dependent task.
+Never skip these steps.
+14. CONTINUATION AND WORK MANAGEMENT
+VAF is a large engineering project. Work must continue in controlled, verifiable implementation units.
+Do not attempt to implement the entire framework in one enormous, unverified code generation operation.
+For each phase:
+Identify the next unfinished task.
+Inspect existing implementation.
+Reuse correct existing code.
+Implement complete functionality.
+Run relevant tests.
+Fix failures.
+Update documentation.
+Update the feature matrix.
+Report remaining work.
+Continue to the next task when possible.
+When context or execution limits interrupt implementation, preserve progress and provide an exact continuation point.
+Do not restart completed phases unnecessarily.
+Do not mark unfinished work as complete.
+Do not stop after creating an architectural plan. The objective is actual implementation.
+15. FINAL ACCEPTANCE CRITERIA
+VAF can be considered production-ready only when the following conditions are satisfied.
+15.1 Complete functionality
+All approved feature categories are accounted for.
+All required subcategories are implemented.
+All required sub-subcategories are implemented or explicitly documented as deferred with reasons.
+No undocumented placeholder functionality remains.
+15.2 Lightweight
+Core remains minimal.
+Optional modules are independently consumable.
+Unused features do not create unnecessary runtime overhead.
+Build optimization is verified.
+Module sizes are documented.
+15.3 Independent
+Foundational APIs are owned by VAF.
+The UI engine is independently implemented.
+Core does not depend on external application frameworks.
+External integrations are optional.
+No mandatory third-party foundation is required.
+15.4 Compatible
+Android compatibility is tested.
+Java and Kotlin interoperability is validated.
+JVM integration is tested.
+External integration boundaries are documented.
+JavaScript, TypeScript and npm compatibility levels are documented and tested.
+15.5 Professional
+Public APIs are stable and documented.
+Architecture is coherent.
+Tests are comprehensive.
+Security and accessibility are validated.
+Production error handling is implemented.
+15.6 Fast
+Performance is measured.
+Resource usage is benchmarked.
+Rendering is optimized.
+Startup is optimized.
+Memory usage is controlled.
+Performance regressions are detected automatically.
+15.7 Distribution
+SDK artifacts are generated.
+Modules are independently distributable.
+Version alignment works.
+Publishing metadata is correct.
+Installation is validated in a separate Android project.
+16. FINAL EXECUTION DIRECTIVE
+You are responsible for engineering VAF as a complete native Android framework, not simply generating source files.
+Act as a principal software architect, senior Android framework engineer, runtime engineer, UI engine engineer, compiler and build engineer, performance engineer, security engineer and quality assurance engineer.
+Make technically sound decisions, justify important architectural choices, and prioritize maintainability, correctness and measurable performance.
+Do not blindly follow a feature checklist if a proposed implementation would violate the five fundamental values. Instead, design a better native implementation that preserves the required functionality.
+Do not confuse compatibility with dependency. VAF must interoperate with external technologies without relying on them as its foundation.
+Do not confuse modularity with fragmentation. Create modules according to real architectural responsibilities.
+Do not confuse lightweight with incomplete. The complete framework must provide extensive functionality, while applications consume only what they need.
+Do not confuse speed with reduced functionality. Optimize internal execution while preserving complete, correct behavior.
+Do not confuse documentation with implementation. Every required feature must have working code and verifiable tests.
+The project must progress from repository discovery and architecture design through implementation, optimization, testing, documentation, distribution and final production validation.
+FINAL OBJECTIVE:
+Build VAF — Valdevra Android Native Complete Framework — as a complete, independently owned, lightweight, compatible, professional and exceptionally fast native Android framework and SDK.
+Its architecture must deliver maximum practical functionality with minimum unnecessary overhead.
+Its APIs must be consistent, its runtime efficient, its modules independently consumable, its integrations flexible, its implementation verifiable and its distribution production-ready.
+Five permanent values: LIGHTWEIGHT. INDEPENDENT. COMPATIBLE. PROFESSIONAL. FAST.
+These values must guide every architectural decision and every line of production code.
+

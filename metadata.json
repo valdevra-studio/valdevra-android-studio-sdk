@@ -1,0 +1,8 @@
+{
+  "name": "Valdevra Android Studio SDK",
+  "description": "An independent, lightweight, high-performance native Android SDK and development ecosystem for building modern Android applications.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
